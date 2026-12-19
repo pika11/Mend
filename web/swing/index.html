@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f6f2e8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Swing • Two broken loops</title>
+    <style>
+      /*CSS*/
+    </style>
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      style="position: absolute; width: 0; height: 0"
+    >
+      <symbol id="logo" viewBox="0 0 72 38">
+        <g stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round">
+          <path d="M4 29q11 0 20-17a9 9 0 1 1 16 8l-3 6a9 9 0 1 1-16-8l3-6" />
+          <path d="m35 30 10-18a9 9 0 1 1 16 8l-3 6q-4 7-12 4M31 29Q38 17 41 11M14 29l3-6M62 27h6" />
+        </g>
+      </symbol>
+      <symbol id="playIcon" viewBox="0 0 24 24">
+        <path d="M6 4q0-2 2-1l13 8q2 1 0 2L8 21q-2 1-2-1z" fill="currentColor" />
+      </symbol>
+      <symbol id="stopIcon" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="2" fill="currentColor" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path
+          d="M3 12h17m-7-7 7 7-7 7"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24">
+        <path
+          d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="resetIcon" viewBox="0 0 24 24">
+        <path
+          d="M5 8h6M5 8V2m0 6a8.5 8.5 0 1 1-1 6"
+          stroke-width="2"
+          stroke="currentColor"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <div class="word">
+        <svg><use href="#logo" /></svg> swing
+      </div>
+      <div class="byline">Mend <span> / </span> 0.1</div>
+      <nav>
+        <button class="quiet" data-do="about">How it works</button
+        ><button class="ghost" data-do="editor"><b>&lt;/&gt;</b> <span>Edit code</span></button>
+      </nav>
+    </header>
+    <main>
+      <div class="grid">
+        <section class="instrument" aria-label="Listen to the programs">
+          <div class="case">
+            <div class="metal">
+              <i></i><span>SWING &nbsp; ∕ &nbsp; <strong>02</strong></span>
+              <div class="fan" aria-hidden="true"></div>
+              <span class="level"><span></span> <b id="power">Local</b></span
+              ><i></i>
+            </div>
+            <div class="face">
+              <canvas
+                aria-label="Two records with illuminated beat indicators"
+                id="discs"
+                width="1344"
+                height="710"
+              ></canvas>
+              <div class="channels">
+                <button id="trackA" data-do="deckA" aria-label="Listen to track A"></button>
+                <button id="trackB" data-do="deckB" aria-label="Listen to track B"></button>
+              </div>
+            </div>
+            <div class="display">
+              <div class="meter" id="meter"></div>
+              <div class="displayBottom">
+                <span id="readout">A + B</span><span id="transport">READY</span
+                ><span id="step">01 / 16</span>
+              </div>
+            </div>
+            <div class="controls">
+              <button id="play" data-do="play" aria-pressed="false">
+                <svg><use href="#playIcon" /></svg> Listen
+              </button>
+              <div id="mix" role="group" aria-label="Audio channel">
+                <button data-do="soloA">A</button><button data-do="all">A+B</button
+                ><button data-do="soloB">B</button>
+              </div>
+              <label class="ratio"
+                ><span>Rate</span
+                ><select id="rate" aria-label="Choose a rhythm"></select
+              ></label>
+            </div>
+            <div class="metal last">
+              <i></i>
+              <div class="fan small"></div>
+              <i></i>
+            </div>
+          </div>
+          <div class="under">
+            <span id="device">Offline · 123,027 parameters</span
+            ><button class="quiet" data-do="restart">
+              <svg><use href="#resetIcon" /></svg> Reset
+            </button>
+          </div>
+        </section>
+        <section id="story" aria-live="polite" aria-atomic="true"></section>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <footer>
+        <span>Runs in this tab. No uploads.</span>
+        <button class="quiet" data-do="audit">View the checks</button>
+        <button class="quiet" data-do="load">Open a rule</button>
+        <input id="upload" type="file" hidden accept=".json,application/json" />
+      </footer>
+    </main>
+    <dialog id="modal" aria-labelledby="title">
+      <div class="cap">
+        <h2 id="title"></h2>
+        <button data-do="close" class="quiet close" aria-label="Close">×</button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <noscript>This experiment needs JavaScript for offline inference and audio.</noscript>
+    <script>
+      /*JS*/
+    </script>
+  </body>
+</html>

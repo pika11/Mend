@@ -1,0 +1,53 @@
+{
+  "network_parameters": 123027,
+  "original_menu": 211,
+  "model_candidates": 8,
+  "model_solutions": 0,
+  "search": {
+    "tried": 5741,
+    "distinct": 1544,
+    "competing": [
+      "-(images // -slots)",
+      "(images + 2) // slots"
+    ],
+    "probes": 32
+  },
+  "question": {
+    "input": "1 4",
+    "outputs": [
+      "1",
+      "0"
+    ],
+    "answer": "1"
+  },
+  "rule": {
+    "bytes": 112,
+    "sha256": "f88eaedce78dc4b26a499334fac2c025090c66510a1207e70a65481b71dc2083"
+  },
+  "taught": {
+    "code": "images, slots = map(int, input().split())\nprint(-(images // -slots))",
+    "results": {
+      "total": 100050,
+      "previously_labeled": 4,
+      "unlabeled": 100046
+    }
+  },
+  "transferred": {
+    "code": "riders, seats, fare = map(int, input().split())\nvans = -(riders // -seats)\nprint(vans * fare)",
+    "network_calls": 0,
+    "results": {
+      "total": 74016,
+      "previously_labeled": 3,
+      "unlabeled": 74013
+    }
+  },
+  "incompatible": {
+    "failed": 2,
+    "checked": 3,
+    "changed": false
+  },
+  "model_only": {
+    "code": "height, minimum = map(int, input().split())\nif height < minimum:\n    print('No')\nelse:\n    print('Yes')",
+    "action": 22
+  }
+}

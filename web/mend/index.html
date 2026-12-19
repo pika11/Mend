@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Mend · Teach a tiny code editor</title>
+<meta name="description" content="Give one answer. Take a repair into another program. A tiny Python experiment that runs locally in one file.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='0' y='0' width='32' height='32' rx='8' fill='%232b4af7'/%3E%3Cpath d='M6 23L11 10L16 19L21 10L26 23' stroke='white' stroke-width='4' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<div class="shell">
+<header>
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2c4afb"/><path d="m7 25 5.5-15L18 20l5.5-10L29 25" stroke="white" stroke-width="4.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>Mend</div>
+<span class="by">A tiny code editor you can teach.</span><div class="spacer"></div>
+<button id="about" class="plain">How it works</button>
+<button class="pill" id="vault"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9m-10 4h6"/></svg><span id="size">Memory</span></button>
+</header>
+<nav aria-label="Work on a program">
+<button data-job="photos"><i>1</i>Photo sheets</button>
+<span class="tie"></span>
+<button data-job="rides"><i>2</i>Van hire</button>
+<span class="tie"></span>
+<button data-job="budget"><i>3</i>Tickets</button>
+<div class="spacer"></div>
+<button data-job="height"><b>&lt;/&gt;</b>Height limit</button>
+<button id="custom"><b>+</b>Your code</button>
+</nav>
+<main>
+<section id="interactive" aria-label="Teacher">
+<div id="art" aria-hidden="true"></div>
+<div id="lesson">
+<div id="status"></div><h1 id="headline" tabindex="-1"></h1>
+<p id="prompt"></p><div id="tools"></div><div id="extra"></div>
+</div>
+</section>
+<section id="workspace" aria-label="Current program">
+<div class="window">
+<div class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><strong id="file"></strong><div class="spacer"></div><button id="edit">Edit</button><button id="export">Save .py ↓</button></div>
+<pre id="source"></pre><div id="attribution"></div>
+</div>
+<div id="lab">
+<div class="pair"><h2>Examples</h2><span class="tag" id="summary"></span></div>
+<table><thead><tr><th id="input"></th><th id="expected"></th><th id="previous"></th><th id="result"></th></tr></thead><tbody id="cases"></tbody></table>
+<div id="conclusion"></div>
+<div class="pair"><button class="link" id="detail">Inspect the search ↗</button><button class="plain" id="again">Start over ↺</button></div>
+</div>
+</section>
+</main>
+<footer><span><i></i>Runs offline</span><span id="identity">123,027 parameters</span><span>Python subset</span><div class="spacer"></div><span>Mend &nbsp;/&nbsp; 0.1</span></footer>
+<noscript>JavaScript must be enabled to run the editor, interpreter and checks.</noscript>
+</div>
+<dialog aria-labelledby="heading">
+<div class="pair"><h2 id="heading"></h2><button id="close" class="plain" aria-label="Close dialog">×</button></div>
+<div id="inside"></div>
+</dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

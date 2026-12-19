@@ -1,0 +1,352 @@
+:root {
+  --bg: var(--vscode-editor-background, #171c22);
+  --ink: var(--vscode-editor-foreground, #d9e4ec);
+  --muted: var(--vscode-descriptionForeground, #a9b8c4);
+  --border: var(--vscode-panel-border, #38414b);
+  --teal: #79e0c8;
+  --minus: #ffafa2;
+  --add: #98eac2;
+  --surface: color-mix(in srgb, var(--ink) 5%, var(--bg));
+  --edge: color-mix(in srgb, var(--ink) 14%, var(--bg));
+  --mono: var(--vscode-editor-font-family, "SFMono-Regular", Consolas, monospace);
+}
+body.vscode-light,
+body.vscode-high-contrast-light {
+  --teal: #08695f;
+  --minus: #a7271d;
+  --add: #066348;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: var(--vscode-font-size, 13px) / 1.5 var(--vscode-font-family, system-ui, sans-serif);
+}
+main {
+  max-width: 700px;
+  padding: clamp(12px, 4vw, 28px);
+  margin: auto;
+}
+button {
+  cursor: pointer;
+  font: inherit;
+  line-height: 1.35;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  padding: 7px 11px;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: center;
+  min-height: 30px;
+}
+button:focus-visible {
+  outline: 2px solid var(--vscode-focusBorder, var(--teal));
+  outline-offset: 2px;
+}
+button:hover:not(:disabled) {
+  border-color: var(--teal);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.primary {
+  background: var(--teal);
+  color: var(--bg);
+  font-weight: 680;
+  border-color: transparent;
+}
+.primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+.ghost {
+  padding: 3px 2px;
+  border: 0;
+  background: none;
+  color: var(--teal);
+  font-size: 0.94em;
+}
+.ghost:hover {
+  text-decoration: underline;
+}
+header,
+.bar,
+footer,
+.section-head,
+.mark,
+.local,
+.actions,
+.lesson {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header,
+.bar,
+footer,
+.section-head {
+  justify-content: space-between;
+}
+header {
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--edge);
+}
+.mark {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.mark svg,
+.number,
+.lesson .size {
+  color: var(--teal);
+}
+.local {
+  gap: 7px;
+  color: var(--muted);
+  font-size: 0.94em;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+.filename {
+  font-family: var(--mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 1em;
+}
+.bar {
+  margin: 9px 0 7px;
+}
+.segmented {
+  display: flex;
+  gap: 3px;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  padding: 3px;
+  background: var(--surface);
+}
+.segmented button {
+  flex: 1;
+  padding: 5px 4px;
+  background: transparent;
+  border-color: transparent;
+  font-size: 0.94em;
+  color: var(--muted);
+}
+.segmented button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--bg);
+  border-color: var(--edge);
+  font-weight: 660;
+}
+.muted,
+.small,
+#position,
+footer {
+  color: var(--muted);
+  font-size: 0.94em;
+}
+p {
+  margin: 8px 0;
+}
+#notice,
+.guide,
+#empty {
+  margin: 14px 0;
+  padding: 12px 13px;
+  border-left: 2px solid var(--teal);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+#notice.bad {
+  border-color: var(--minus);
+}
+.guide b {
+  color: var(--teal);
+  font-weight: 680;
+}
+.guide p {
+  margin: 6px 0 9px;
+}
+.guide button {
+  margin-top: 2px;
+}
+h1,
+h2 {
+  font-size: 1.15em;
+  line-height: 1.35;
+  margin: 0;
+  font-weight: 660;
+  letter-spacing: -0.015em;
+}
+.section-head {
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.selection {
+  margin: 20px 0 12px;
+}
+#diff {
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.code,
+code,
+.lesson .size,
+.number,
+#position {
+  font-family: var(--mono);
+}
+.code {
+  display: flex;
+  align-items: start;
+  padding: 10px 9px;
+  gap: 10px;
+  line-height: 1.55;
+}
+.code .sign {
+  opacity: 0.9;
+  font-weight: bold;
+  width: 1ch;
+  flex-shrink: 0;
+}
+.code code {
+  white-space: pre-wrap;
+  tab-size: 4;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.old {
+  color: var(--minus);
+  background: color-mix(in srgb, var(--minus) 6%, var(--bg));
+}
+.new {
+  color: var(--add);
+  background: color-mix(in srgb, var(--add) 7%, var(--bg));
+}
+mark {
+  background: color-mix(in srgb, currentColor 17%, transparent);
+  color: inherit;
+  padding: 1px 0;
+  border-radius: 2px;
+  font-weight: 700;
+  box-shadow: 0 1px currentColor;
+}
+.actions {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.small {
+  line-height: 1.5;
+  margin-top: 9px;
+}
+#choices {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.choice {
+  display: grid;
+  grid-template-columns: 4.2em 1fr auto;
+  gap: 6px;
+  text-align: left;
+  align-items: baseline;
+  min-width: 0;
+  border-color: transparent;
+  background: transparent;
+  border-radius: 5px;
+  padding: 7px;
+}
+.choice[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--teal) 9%, var(--bg));
+  border-color: color-mix(in srgb, var(--teal) 50%, var(--bg));
+}
+.number {
+  font-size: 0.9em;
+}
+.choice code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+.origin {
+  color: var(--muted);
+  font-size: 0.87em;
+  align-self: center;
+}
+.memory {
+  border-top: 1px solid var(--edge);
+  margin-top: 19px;
+  padding-top: 15px;
+}
+.memory .section-head {
+  margin-bottom: 7px;
+}
+.lesson {
+  border: 1px solid var(--edge);
+  padding: 6px 10px;
+  border-radius: 5px;
+  gap: 9px;
+  margin-bottom: 8px;
+}
+.lesson .size {
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+.lesson .summary {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lesson .summary span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+#teach {
+  margin-top: 9px;
+}
+footer {
+  border-top: 1px solid var(--edge);
+  margin-top: 14px;
+  padding-top: 8px;
+  flex-wrap: wrap;
+}
+@media (max-width: 315px) {
+  .origin {
+    display: none;
+  }
+  .choice {
+    grid-template-columns: 3em 1fr;
+  }
+  .segmented button {
+    font-size: 0.85em;
+  }
+  .mark {
+    font-size: 18px;
+  }
+  .lesson {
+    flex-wrap: wrap;
+  }
+}
+@media (forced-colors: active) {
+  button[aria-pressed="true"],
+  .primary,
+  mark {
+    outline: 2px solid Highlight;
+  }
+}

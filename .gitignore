@@ -1,0 +1,14 @@
+.work/
+.venv/
+__pycache__/
+*.py[cod]
+*.tmp
+.venv*/
+.DS_Store
+.vscode/
+*.vsix
+node_modules/
+dist/
+.env*
+extension/mend.py
+extension/LICENSE

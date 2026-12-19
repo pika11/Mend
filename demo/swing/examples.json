@@ -1,0 +1,1739 @@
+{
+  "stats": {
+    "versions": 72,
+    "bothClosedFailed": 49,
+    "sharedWithRankOff": 72,
+    "variantsWithReuse": 72,
+    "total": 172800
+  },
+  "results": [
+    {
+      "n": 1,
+      "d": 2,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 1 // 2 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 1 // 2 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"1\",\"//\",\"2\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 1,
+      "d": 3,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 1 // 3 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 1 // 3 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"1\",\"//\",\"3\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 1,
+      "d": 4,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 1 // 4 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 1 // 4 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"1\",\"//\",\"4\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 1,
+      "d": 5,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 1 // 5 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 1 // 5 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"1\",\"//\",\"5\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 1,
+      "d": 6,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 1 // 6 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 1 // 6 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"1\",\"//\",\"6\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 1,
+      "d": 7,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 1 // 7 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 1 // 7 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"1\",\"//\",\"7\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 1,
+      "d": 8,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 1 // 8 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 1 // 8 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"1\",\"//\",\"8\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 1,
+      "d": 9,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 1 // 9 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 1 // 9 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"1\",\"//\",\"9\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 2,
+      "d": 1,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 2 // 1 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 2 // 1 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"2\",\"//\",\"1\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "2"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 2,
+      "d": 3,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 2 // 3 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 2 // 3 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"2\",\"//\",\"3\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 2,
+      "d": 4,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 2 // 4 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 2 // 4 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"2\",\"//\",\"4\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 2,
+      "d": 5,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 2 // 5 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 2 // 5 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"2\",\"//\",\"5\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 2,
+      "d": 6,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 2 // 6 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 2 // 6 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"2\",\"//\",\"6\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 2,
+      "d": 7,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 2 // 7 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 2 // 7 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"2\",\"//\",\"7\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 2,
+      "d": 8,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 2 // 8 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 2 // 8 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"2\",\"//\",\"8\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 2,
+      "d": 9,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 2 // 9 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 2 // 9 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"2\",\"//\",\"9\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 3,
+      "d": 1,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 3 // 1 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 3 // 1 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"3\",\"//\",\"1\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "3"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 3,
+      "d": 2,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 3 // 2 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 3 // 2 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"3\",\"//\",\"2\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "2 0 16",
+        "old": "2",
+        "alt": "3"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 40960
+    },
+    {
+      "n": 3,
+      "d": 4,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 3 // 4 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 3 // 4 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"3\",\"//\",\"4\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 3,
+      "d": 5,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 3 // 5 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 3 // 5 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"3\",\"//\",\"5\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 3,
+      "d": 6,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 3 // 6 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 3 // 6 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"3\",\"//\",\"6\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 3,
+      "d": 7,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 3 // 7 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 3 // 7 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"3\",\"//\",\"7\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 3,
+      "d": 8,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 3 // 8 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 3 // 8 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"3\",\"//\",\"8\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 3,
+      "d": 9,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 3 // 9 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 3 // 9 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"3\",\"//\",\"9\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 4,
+      "d": 1,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 4 // 1 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 4 // 1 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"4\",\"//\",\"1\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "4"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 4,
+      "d": 2,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 4 // 2 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 4 // 2 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"4\",\"//\",\"2\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "2"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 4,
+      "d": 3,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 4 // 3 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 4 // 3 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"4\",\"//\",\"3\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "3 0 16",
+        "old": "3",
+        "alt": "4"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 4,
+      "d": 5,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 4 // 5 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 4 // 5 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"4\",\"//\",\"5\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 4,
+      "d": 6,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 4 // 6 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 4 // 6 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"4\",\"//\",\"6\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 4,
+      "d": 7,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 4 // 7 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 4 // 7 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"4\",\"//\",\"7\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 4,
+      "d": 8,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 4 // 8 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 4 // 8 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"4\",\"//\",\"8\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 4,
+      "d": 9,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 4 // 9 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 4 // 9 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"4\",\"//\",\"9\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 5,
+      "d": 1,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 5 // 1 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 5 // 1 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"5\",\"//\",\"1\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "5"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 5,
+      "d": 2,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 5 // 2 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 5 // 2 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"5\",\"//\",\"2\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "2"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 5,
+      "d": 3,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 5 // 3 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 5 // 3 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"5\",\"//\",\"3\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "2 0 16",
+        "old": "2",
+        "alt": "3"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 5,
+      "d": 4,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 5 // 4 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 5 // 4 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"5\",\"//\",\"4\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "4 0 16",
+        "old": "4",
+        "alt": "5"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 5,
+      "d": 6,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 5 // 6 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 5 // 6 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"5\",\"//\",\"6\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 5,
+      "d": 7,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 5 // 7 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 5 // 7 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"5\",\"//\",\"7\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 5,
+      "d": 8,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 5 // 8 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 5 // 8 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"5\",\"//\",\"8\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 5,
+      "d": 9,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 5 // 9 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 5 // 9 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"5\",\"//\",\"9\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        1,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 6,
+      "d": 1,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 6 // 1 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 6 // 1 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"6\",\"//\",\"1\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "6"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 6,
+      "d": 2,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 6 // 2 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 6 // 2 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"6\",\"//\",\"2\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "3"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 6,
+      "d": 3,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 6 // 3 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 6 // 3 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"6\",\"//\",\"3\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "2"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 6,
+      "d": 4,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 6 // 4 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 6 // 4 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"6\",\"//\",\"4\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "2 0 16",
+        "old": "2",
+        "alt": "3"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 6,
+      "d": 5,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 6 // 5 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 6 // 5 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"6\",\"//\",\"5\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "5 0 16",
+        "old": "5",
+        "alt": "6"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 6,
+      "d": 7,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 6 // 7 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 6 // 7 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"6\",\"//\",\"7\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 6,
+      "d": 8,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 6 // 8 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 6 // 8 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"6\",\"//\",\"8\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 6,
+      "d": 9,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 6 // 9 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 6 // 9 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"6\",\"//\",\"9\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 7,
+      "d": 1,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 7 // 1 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 7 // 1 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"7\",\"//\",\"1\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "7"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 7,
+      "d": 2,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 7 // 2 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 7 // 2 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"7\",\"//\",\"2\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "3"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 7,
+      "d": 3,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 7 // 3 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 7 // 3 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"7\",\"//\",\"3\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "2"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 7,
+      "d": 4,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 7 // 4 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 7 // 4 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"7\",\"//\",\"4\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "2 0 16",
+        "old": "2",
+        "alt": "3"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 7,
+      "d": 5,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 7 // 5 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 7 // 5 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"7\",\"//\",\"5\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "3 0 16",
+        "old": "3",
+        "alt": "4"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 7,
+      "d": 6,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 7 // 6 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 7 // 6 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"7\",\"//\",\"6\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "6 0 16",
+        "old": "6",
+        "alt": "7"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 7,
+      "d": 8,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 7 // 8 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 7 // 8 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"7\",\"//\",\"8\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 7,
+      "d": 9,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 7 // 9 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 7 // 9 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"7\",\"//\",\"9\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 8,
+      "d": 1,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 8 // 1 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 8 // 1 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"8\",\"//\",\"1\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "8"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 8,
+      "d": 2,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 8 // 2 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 8 // 2 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"8\",\"//\",\"2\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "4"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 8,
+      "d": 3,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 8 // 3 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 8 // 3 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"8\",\"//\",\"3\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "2"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 8,
+      "d": 4,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 8 // 4 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 8 // 4 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"8\",\"//\",\"4\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "2"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 8,
+      "d": 5,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 8 // 5 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 8 // 5 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"8\",\"//\",\"5\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "2 0 16",
+        "old": "2",
+        "alt": "3"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 8,
+      "d": 6,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 8 // 6 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 8 // 6 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"8\",\"//\",\"6\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "3 0 16",
+        "old": "3",
+        "alt": "4"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 8,
+      "d": 7,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 8 // 7 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 8 // 7 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"8\",\"//\",\"7\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "7 0 16",
+        "old": "7",
+        "alt": "8"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 8,
+      "d": 9,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 8 // 9 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 8 // 9 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"8\",\"//\",\"9\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "0"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 9,
+      "d": 1,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 9 // 1 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 9 // 1 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"9\",\"//\",\"1\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "9"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 9,
+      "d": 2,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 9 // 2 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 9 // 2 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"9\",\"//\",\"2\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "4"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 9,
+      "d": 3,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 9 // 3 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 9 // 3 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"9\",\"//\",\"3\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "3"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 9,
+      "d": 4,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 9 // 4 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 9 // 4 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"9\",\"//\",\"4\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "1 0 16",
+        "old": "1",
+        "alt": "2"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 9,
+      "d": 5,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 9 // 5 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 9 // 5 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"9\",\"//\",\"5\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "2 0 16",
+        "old": "2",
+        "alt": "3"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 9,
+      "d": 6,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 9 // 6 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 9 // 6 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"9\",\"//\",\"6\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "2 0 16",
+        "old": "2",
+        "alt": "3"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 9,
+      "d": 7,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 9 // 7 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 9 // 7 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"9\",\"//\",\"7\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "4 0 16",
+        "old": "4",
+        "alt": "5"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    },
+    {
+      "n": 9,
+      "d": 8,
+      "proposal": "tick, shift, beats = map(int, input().split())\nprint((tick * 9 // 8 + shift) % beats)",
+      "transfer": "pulse, origin, frames = map(int, input().split())\nframe = (pulse * 9 // 8 + origin) % frames\nprint(frame)",
+      "rule": "[1,[[],[\"*\",\"9\",\"//\",\"8\"]],[[\")\",\"@line\",\"print\",\"(\",\"(\",\"@var\"],[\"+\",\"@var\",\")\",\"%\",\"@var\",\")\"]]]",
+      "standalone": [
+        0,
+        0,
+        0
+      ],
+      "both": 6,
+      "passing": 1,
+      "jointRank": 1,
+      "alignmentOnly": true,
+      "question": {
+        "x": "8 0 16",
+        "old": "8",
+        "alt": "9"
+      },
+      "comparison": 185,
+      "bytes": 98,
+      "inputs": 640
+    }
+  ]
+}

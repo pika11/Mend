@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'nonce-__NONCE__'; script-src 'nonce-__NONCE__'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mend</title>
+<style nonce="__NONCE__">__STYLE__</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="mark">
+   <svg viewBox="0 0 36 36" aria-hidden="true" width="30" height="30" fill="none">
+    <path d="M3 27V11A4 4 0 0 1 10 8L18 19L26 8A4 4 0 0 1 33 11V27M9 26L14 21M15 28L20 23M21 29L26 24" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+   </svg>
+   <span>Mend</span>
+  </div>
+  <div class="local"><span class="dot"></span>Local · 123K</div>
+</header>
+<section class="bar">
+  <div class="filename" id="file"></div>
+  <button class="ghost" id="refresh" data-action="refresh">Refresh</button>
+</section>
+<div class="segmented" role="group" aria-label="Where suggestions come from">
+  <button data-mode="both">Together</button>
+  <button data-mode="model">Model only</button>
+  <button data-mode="lessons">Lessons only</button>
+</div>
+<p id="explain" class="muted"></p>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<div id="guide" class="guide" hidden></div>
+<section class="selection" id="selection" hidden>
+  <div class="section-head"><h1 id="headline">Review a change</h1><span id="position"></span></div>
+  <div id="diff"></div>
+  <div class="actions"><button id="apply" class="primary" data-action="apply">Apply edit</button><button data-action="show">Find in script</button></div>
+  <p class="small">Untested suggestion. Check the result in your editor.</p>
+</section>
+<section id="choices"></section>
+<div id="empty" hidden></div>
+<section class="memory">
+  <div class="section-head">
+    <h2>Session memory</h2>
+    <button class="ghost" id="reset" data-action="forget">Forget all</button>
+  </div>
+  <div id="lessons"></div>
+  <div id="teach" class="actions"></div>
+  <p class="small">Lessons apply across scripts you open here. Close this panel to forget them. No script is run.</p>
+</section>
+<footer><button class="ghost" data-action="demo">Try the guided example ↗</button><span>Python · Offline</span></footer>
+</main>
+<script nonce="__NONCE__">__CODE__</script>
+</body>
+</html>

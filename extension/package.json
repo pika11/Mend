@@ -1,0 +1,85 @@
+{
+  "name": "mend-local",
+  "displayName": "Mend · Tiny Python Repairs",
+  "publisher": "pika11",
+  "description": "Review small Python edits offline. Teach a change by example and try it with the model turned off.",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.92.0"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "categories": [
+    "Programming Languages",
+    "Machine Learning"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": {
+      "supported": false
+    },
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "mendLocal.review",
+        "category": "Mend",
+        "title": "Suggest a Python Repair",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "mendLocal.example",
+        "category": "Mend",
+        "title": "Open the Teaching Example"
+      },
+      {
+        "command": "mendLocal.forget",
+        "category": "Mend",
+        "title": "Forget This Session"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "mendLocal.review",
+          "when": "editorLangId == python",
+          "group": "1_modification@4"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "mendLocal.review",
+          "when": "editorLangId == python",
+          "group": "navigation@60"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Mend",
+      "properties": {
+        "mendLocal.pythonPath": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "Optional absolute path to a trusted local Python 3.9 or newer. The extension starts its own isolated interpreter for each request."
+        }
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pika11/Mend.git",
+    "directory": "extension"
+  },
+  "homepage": "https://github.com/pika11/Mend",
+  "bugs": {
+    "url": "https://github.com/pika11/Mend/issues"
+  }
+}
