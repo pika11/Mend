@@ -8,6 +8,10 @@ Download an HTML file and open it locally, or open either `index.html` from the 
 
 The editor misses the photo repair. A search tries 5,741 expressions and compares the survivors on 32 probes. One photo in four slots separates `-(images // -slots)` from `(images + 2) // slots`. Your answer supplies the missing information. Try **Height limit** for a model-only fix, or **Your code** to test another small integer program.
 
+In this checkout, test both answers on 100,050 inputs to compare their results. The extra answers never feed the search. A saved rule contains the original operator, the formula and numeric examples.
+
+To check your own script, open **Your code** and select **Check original**. The starter prints `4` for `5`, while the example expects `6`. Select **Run editor** to try repairs. The built-in Python guide explains the browser’s integer subset. Use `//` for floor division. Fractional division with `/` is unavailable here.
+
 ## Swing
 
 [Download Swing](https://github.com/pika11/Mend/releases/download/v0.1.0/swing.html) · [Example rule](swing/tempo.swing.json) · [Test results](swing/examples.json)

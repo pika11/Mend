@@ -142,7 +142,11 @@ function createWorkshop(editor, py) {
     const after = [...sequence.slice(0, j - 1), ...replacement, ...sequence.slice(j + 2)];
     return { seq: after, code: editor.sourceFor(after), expression };
   }
-  function formula(record, tests, pool = []) {
+  function formula(record, tests, pool = [], onSkip) {
+    const skip = (reason) => {
+      if (onSkip) onSkip(reason);
+      return null;
+    };
     const seq = record.seq,
       j = seq.length - 4;
     if (
@@ -156,16 +160,17 @@ function createWorkshop(editor, py) {
       !name.test(seq[j + 1]) ||
       seq[j - 1] === seq[j + 1]
     )
-      return null;
+      return skip("End with a calculation on two different variables, like print(a // b). Use +, -, *, // or %.");
     const targets = tests.map((row) => Number(row[1]));
-    if (tests.some(([, y]) => !/^(-)?\d+$/.test(editor.clean(y))) || !targets.every(finite)) return null;
+    if (tests.some(([, y]) => !/^(-)?\d+$/.test(editor.clean(y))) || !targets.every(finite))
+      return skip("Give each example one integer output between −1,000,000,000 and 1,000,000,000.");
     let trace;
     try {
       trace = py.compile(
         editor.sourceFor([...seq.slice(0, j - 1), seq[j - 1], ",", seq[j + 1], ")", "@line"]),
       );
     } catch {
-      return null;
+      return skip("Check that both variables are available in the last print statement.");
     }
     const xs = tests.map((t) => t[0]),
       probes = suggest(pool, xs);
@@ -177,7 +182,8 @@ function createWorkshop(editor, py) {
       if (got && /^-?\d+ -?\d+$/.test(got) && seen != null && got.split(" ").map(Number).every(finite)) {
         values.push(got.split(" ").map(Number));
         allowed.push(x);
-      } else if (allowed.length < xs.length) return null;
+      } else if (allowed.length < xs.length)
+        return skip("Check example " + (allowed.length + 1) + ". The script must run and print one result from two small integers.");
     }
     const { trials, distinct, hits, truncated } = explore(values, targets);
     const solutions = [];
@@ -224,7 +230,10 @@ function createWorkshop(editor, py) {
   }
   function propose(src, tests, pool = []) {
     const record = editor.fix(src, tests);
-    const search = record.broken && !record.solutions.length ? formula(record, tests, pool) : null;
+    let skipped = null;
+    const search = record.broken && !record.solutions.length
+      ? formula(record, tests, pool, (reason) => { skipped = reason; })
+      : null;
     const options = search
       ? search.solutions
       : record.broken
@@ -238,7 +247,7 @@ function createWorkshop(editor, py) {
         );
     const extra = record.broken ? options : options.concat([{ compiled: record.original }]);
     const probe = selectProbe(extra, probes, record.original);
-    return { record, search, options, probe, probes };
+    return { record, search, skipped, options, probe, probes };
   }
   function apply(src, tests, lesson) {
     validate(lesson.tree);

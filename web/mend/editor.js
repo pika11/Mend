@@ -164,10 +164,11 @@ function createMendEditor(net, py) {
     }
     return items;
   }
-  function observed(program, x) {
+  function observed(program, x, onError) {
     try {
       return clean(program.run(x).raw);
-    } catch {
+    } catch (error) {
+      if (onError) onError(error.message);
       return null;
     }
   }
@@ -192,7 +193,11 @@ function createMendEditor(net, py) {
     const seen = new Set(tests.map(([x]) => x.replace(/\n+$/, "")));
     if (seen.size !== tests.length) throw Error("Use a different input on each row.");
     const original = py.compile(src);
-    const checks = tests.map(([x, y]) => ({ x, y: clean(y), actual: observed(original, x) }));
+    const checks = tests.map(([x, y]) => {
+      const row = { x, y: clean(y) };
+      row.actual = observed(original, x, (message) => { row.error = message; });
+      return row;
+    });
     return { src, seq: tokens(src), original, checks, broken: checks.some((r) => r.y !== r.actual) };
   }
   function fix(src, tests) {

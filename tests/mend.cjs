@@ -78,6 +78,33 @@ assert.throws(() =>
 );
 assert.equal(editor.fix("n = int(input())\nprint(n)", [["1", "1"]]).patch, null);
 
+// A skipped search, a search with no fit and a broken example are distinct outcomes.
+assert.throws(
+  () => py.compile("n = int(input())\nprint(n / 2)"),
+  (error) => error.line === 2 && error.column === 9 && /“\/”.*\/\//.test(error.message),
+);
+assert.throws(() => py.compile("print(1 @ 2)"), /“@”.*line 1/);
+assert.throws(() => py.compile("print(3.5)"), /integer/i);
+assert.throws(() => py.compile("import math"), /imports/i);
+const impossible = [["5", "101"], ["0", "1"]];
+const skipped = work.propose(data.custom.src, impossible);
+assert.equal(skipped.search, null);
+assert.match(skipped.skipped, /two different variables.*print\(a \/\/ b\)/);
+assert.equal(work.propose(data.custom.src, data.custom.tests).skipped, null);
+assert.equal(info.skipped, null);
+const two = "a, b = map(int, input().split())\nprint(a // b)";
+const wrongType = work.propose(two, [["5 2", "yes"], ["0 1", "no"]]);
+assert.match(wrongType.skipped, /integer output/);
+const stopped = work.propose(two, [["5 0", "6"], ["0 1", "1"]]);
+assert.equal(stopped.record.checks[0].actual, null);
+assert.equal(stopped.record.checks[0].error, "Division by zero.");
+assert.equal(stopped.record.checks[1].actual, "0");
+assert.match(stopped.skipped, /example 1/i);
+const exhausted = work.propose(two, [["5 2", "303"], ["0 1", "404"]]);
+assert.ok(exhausted.search.trials > 0);
+assert.equal(exhausted.options.length, 0);
+assert.equal(exhausted.skipped, null);
+
 function verify(program, cap, seats, prices, train, expected) {
   let inherited = 0,
     total = 0;

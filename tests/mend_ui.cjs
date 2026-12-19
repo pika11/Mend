@@ -67,23 +67,45 @@ async function check(engine, width, height) {
     await click('[data-value="0"]');
     assert.equal(await get("#summary"), "4 of 4 pass");
     assert.match(await get("#source"), /\(images \+ 2\)/);
+    assert.equal(await p.locator("#art .stamp").count(), 0);
+    assert.equal(await p.locator("#grid.primary").count(), 1);
+    // Closing an incomplete check must not leave a result or interrupt the next check.
+    await p.evaluate(() => {
+      document.querySelector("#grid").click();
+      document.querySelector("dialog").close();
+    });
+    assert.equal(await get("#range"), "");
     await click("#grid");
     await p.waitForSelector('#checked[data-done="true"]');
     assert.match(await get("#inside"), /Input 0 1 gives 2\. Expected 0/);
+    assert.match(await get("#inside"), /For 0 photos and 1 slot/);
     const opposite = await get("#checked");
+    assert.equal(opposite, "18,991 of 100,050 passed.");
     await capture("failure");
+    await click("#close");
+    assert.match(await get("#range"), /18,991 of 100,050/);
+    assert.match(await get("#prompt"), /0 photos.*2 sheets/);
+    assert.equal(await p.locator("#revise.primary").count(), 1);
+    assert.equal(await p.locator("#art .stamp").count(), 0);
+    await click("#grid");
     await click("#change");
     await click('[data-value="1"]');
     assert.equal(await get("#summary"), "4 of 4 pass");
+    assert.equal(await get("#range"), "");
     await capture("chosen");
     await validate("100,050 of 100,050 passed.");
+    assert.match(await get("#range"), /1 sheet.*100,050 of 100,050/);
+    assert.match(await get("#range"), /0 sheets.*18,991 of 100,050/);
+    assert.equal(await p.locator("#keep.primary").count(), 1);
     await click("#keep");
     assert.equal(await get("#size"), "112 bytes");
+    assert.equal(await get("#notice"), "");
     await capture("memory");
     const data = await fetchFile("#save");
     assert.deepEqual(data, rule);
     await click("#next");
     assert.match(await get("#attribution"), /Neural editor off/);
+    assert.equal(await get("#range"), "");
     await click("#without");
     assert.equal(await get("#summary"), "1 of 3 pass");
     assert.equal(await get("#headline"), "A van too few.");
@@ -92,6 +114,7 @@ async function check(engine, width, height) {
     assert.equal(await get("#summary"), "3 of 3 pass");
     await capture("hire");
     await validate("74,016 of 74,016 passed.");
+    assert.match(await get("#range"), /74,016 of 74,016/);
     const code = await fetchFile("#export");
     assert.equal(code.toString(), expected.transferred.code + "\n");
     await click("#next");
@@ -108,6 +131,74 @@ async function check(engine, width, height) {
     await click("#again");
     await click("#reset");
     assert.equal(await get("#size"), "Memory");
+    await click('[data-value="0"]');
+    assert.equal(await get("#range"), "");
+    await click("#custom");
+    assert.match(await get("#guide"), /print\(a \/\/ b\)/);
+    await click("#check");
+    assert.match(await get("#original"), /0 of 2/);
+    assert.ok(await p.locator("#original").evaluate((summary) =>
+      summary.getBoundingClientRect().bottom <= document.querySelector(".program .actions").getBoundingClientRect().top,
+    ), "The original result must stay above the dialog actions");
+    assert.ok(await p.locator(".row output").last().evaluate((output) =>
+      output.getBoundingClientRect().bottom <= document.querySelector(".program .controls").getBoundingClientRect().top,
+    ), "Both starter outputs must be readable above the footer");
+    assert.match(await p.locator(".row output").first().textContent(), /4/);
+    await p.fill("#python", "n = int(input())\nprint(n / 2)");
+    assert.equal(await get("#original"), "");
+    await click("#go");
+    assert.match(await get("#err"), /“\/”.*line 2.*\/\//);
+    assert.equal(await p.locator("#python").getAttribute("aria-invalid"), "true");
+    assert.equal(await p.evaluate(() => document.activeElement.id), "python");
+    assert.equal(await p.locator("#python").evaluate((a) => a.value.slice(a.selectionStart, a.selectionEnd)), "/");
+    await p.fill("#python", "n = int(input())\nprint(n // 0)");
+    await click("#check");
+    assert.match(await get("#inside"), /Division by zero/);
+    await click("#go");
+    assert.match(await get("#prompt"), /Example 1.*Division by zero/);
+    assert.match(await get("#conclusion"), /print\(a \/\/ b\)/);
+    await click("#detail");
+    assert.match(await get("#inside"), /Arithmetic search skipped/);
+    await click("#close");
+    await click("#edit");
+    await p.fill("#python", "n = int(input())\nprint(n - 1)");
+    await click("#add");
+    await p.locator(".row textarea").nth(4).fill("5");
+    await p.locator(".row textarea").nth(5).fill("6");
+    await click("#go");
+    assert.match(await get("#err"), /Example 3.*example 1/);
+    assert.equal(await p.locator(".row textarea").nth(4).getAttribute("aria-invalid"), "true");
+    await p.locator(".row button").last().click();
+    await click("#add");
+    await click("#check");
+    assert.match(await get("#err"), /Example 3 needs/);
+    await p.locator(".row button").last().click();
+    await p.fill("#python", "n = int(input())\nprint(n + 1)");
+    await click("#check");
+    assert.match(await get("#original"), /2 of 2/);
+    await p.fill("#python", "n = int(input())\nprint(n - 1)");
+    await p.locator(".program details").last().locator("summary").click();
+    const pool = p.locator(".program details textarea");
+    await pool.fill("1\n".repeat(33));
+    await click("#go");
+    assert.match(await get("#err"), /32 lines/);
+    await pool.fill("");
+    await click("#go");
+    assert.match(await get("#source .add"), /n \+ 1/);
+    // A multi-line input belongs to a single example. Keep every row at the limit.
+    await click("#edit");
+    await p.fill("#python", "a = int(input())\nb = int(input())\nprint(a + b)");
+    await p.locator(".row textarea").first().fill("5\n1");
+    await p.locator(".row textarea").nth(2).fill("0\n1");
+    await click("#check");
+    assert.match(await get("#original"), /2 of 2/);
+    for (let i = 2; i < 12; i++) await click("#add");
+    assert.equal(await p.locator("#add").isDisabled(), true);
+    assert.equal(await p.locator(".row").count(), 12);
+    await p.locator(".row button").last().click();
+    assert.equal(await p.locator("#add").isEnabled(), true);
+    await p.keyboard.press("Escape");
+    assert.equal(await p.locator("dialog[open]").count(), 0);
     await p.close();
     p = await page();
     assert.equal(await get("#size"), "Memory");
@@ -120,6 +211,31 @@ async function check(engine, width, height) {
     assert.equal(await p.locator("#accept").count(), 0);
     await upload(Buffer.from("a".repeat(4097)));
     assert.match(await get("#inside"), /4,096/);
+    // 1 + riders // (seats + 1) fits all three vans but charges for an empty trip.
+    const overfit = {
+      format: "mend-v1",
+      op: "//",
+      tree: ["+", "1", ["//", "x", ["+", "y", "1"]]],
+      checks: [[22, 6, 4], [9, 3, 3], [5, 8, 1]],
+    };
+    await upload(Buffer.from(JSON.stringify(overfit)));
+    await click("#accept");
+    await click('[data-job="rides"]');
+    assert.equal(await get("#summary"), "3 of 3 pass");
+    assert.equal(await p.locator("#art .stamp").count(), 0);
+    await validate("29,724 of 74,016 passed.");
+    assert.match(await get("#prompt"), /0 riders, 1 seat and a fee of 1/);
+    assert.match(await get("#range"), /29,724 of 74,016/);
+    assert.equal(await p.locator("#teach.primary").count(), 1);
+    await click("#vault");
+    await upload(data);
+    await click("#accept");
+    await click("#replace");
+    assert.equal(await get("#range"), "");
+    assert.equal(await get("#summary"), "3 of 3 pass");
+    await click("#vault");
+    await click("#forget");
+    await click("#vault");
     await upload(data);
     await click("#accept");
     assert.equal(await get("#size"), "112 bytes");
@@ -155,7 +271,7 @@ async function check(engine, width, height) {
     assert.deepEqual(errors, []);
     console.log(
       tag,
-      "offline, transfer, refusal, imports, fresh context, extra checks and custom code passed.",
+      "offline, transfer, refusal, imports, overfit, replacement, comparison and custom checks passed.",
       opposite,
     );
   } finally {

@@ -41,10 +41,17 @@ section{background:#fff;border:1px solid var(--line);border-radius:24px;overflow
 h1{font-size:clamp(32px,3.15vw,44px);font-weight:680;letter-spacing:-.052em;line-height:1.07;margin:14px 0 12px;overflow-wrap:anywhere;white-space:pre-wrap}
 p{line-height:1.5;color:#525c71;font-size:16px;overflow-wrap:anywhere}
 #prompt{font-size:17px;line-height:1.4}
+#range:not(:empty){margin-top:18px}
+#range .pair{font-size:14px;margin-top:12px;flex-wrap:wrap;gap:3px 9px}
+#range span{font-variant-numeric:tabular-nums}
+.track{height:8px;border-radius:6px;background:#fac3a9;overflow:hidden;margin-top:6px}
+.track span{display:block;height:100%;background:#168365}
+dialog .track{margin:12px 0}
 #tools{margin-top:23px;flex-wrap:wrap;gap:11px}
 #tools:empty,#extra:empty,#conclusion:empty{display:none}
 #extra{margin-top:17px;gap:12px 20px;flex-wrap:wrap}
 #extra button{font-size:13px}
+#extra button,#lab .pair button{min-height:32px}
 .primary,.answer,.soft{border-radius:13px;padding:14px 19px;font-size:16px;border:1px solid transparent;overflow-wrap:anywhere}
 .primary{background:var(--blue);color:#fff;box-shadow:0 2px 4px #1631b620}
 .primary:hover{background:#1930c8}
@@ -84,6 +91,7 @@ th:last-child,td:last-child{text-align:right;padding-right:4px}
 .bad{color:#b03e1c}
 .response{background:#f1f3ff;color:var(--blue)}
 .response td:first-child{padding-left:6px}
+.response small{display:block;font:600 12px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
 #conclusion{font-size:14px;line-height:1.4;color:var(--muted);margin:15px 0 13px;overflow-wrap:anywhere}
 #lab .pair button{font-size:13px}
 footer{font-size:13px;color:var(--muted);padding:23px 5px 32px;gap:23px;flex-wrap:wrap}
@@ -99,12 +107,38 @@ dialog .actions{margin-top:14px;flex-wrap:wrap;gap:9px}
 textarea,input{border-radius:9px;padding:9px;border:1px solid #c4c8d1;font:14px/1.45 var(--mono);width:100%;max-width:100%;min-width:0;resize:vertical;background:#fafbfd}
 label{display:block;font-size:14px;font-weight:600;margin-top:15px}
 label textarea{margin-top:7px;font-weight:400}
-.row{gap:8px;margin:6px auto}
-.row button{font-size:20px;min-width:32px}
+.program .pair span{font:12px var(--mono);color:var(--muted)}
+.script{margin:13px 0 4px;background:var(--ink);border-radius:13px;color:white}
+.script .pair{padding:10px 14px;border-bottom:1px solid #ffffff26}
+.script label,.examples h3{margin:0}
+.script .pair span{color:#c7d3f6}
+.script .pair .over{color:#ffbf94}
+#python{display:block;background:transparent;color:white;border-color:transparent;padding:12px 14px;tab-size:4}
+.program textarea,.program button,.program summary,.samples,.row{scroll-margin:75px 0 120px}
+.program [aria-invalid]{outline:3px solid #cf582d;outline-offset:1px}
+.program summary,.program .link{padding:8px 0;min-height:36px}
+.program details{margin-top:2px}
+.program p{margin-bottom:4px}
+.examples{margin:18px 0 11px}
+.row,.columns{display:grid;grid-template-columns:1fr 1fr 36px;gap:6px 8px;margin:6px auto}
+.columns{color:var(--muted);font-size:13px;font-weight:550}
+.row button{font-size:22px;min-height:40px;padding:0}
+.row output,#err{grid-column:1/-1;margin:1px 0 6px;padding:7px 10px;line-height:1.4;border-radius:8px;font-size:14px;background:#fff0e7;white-space:pre-wrap;overflow-wrap:anywhere}
+.row output.good{background:#e0f6e9}
+#err{margin:9px 0}
+#original{font-weight:600;color:var(--ink);font-size:14px;margin:0 0 9px}
+.row output:empty,#original:empty,#err:empty{display:none}
+.program .controls{background:white;border-top:1px solid var(--line);padding-top:12px;margin-top:9px}
+.program .actions{margin-top:0}
+@media(min-height:560px){
+dialog:has(.program){padding-bottom:0}
+.program .controls{position:sticky;bottom:0;padding-bottom:16px}
+}
 details{margin-top:10px}
 summary{cursor:pointer;font-weight:600;color:var(--blue);font-size:14px}
 #notice{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:92%;background:var(--ink);color:white;border-radius:14px;padding:13px 18px;font-size:15px;z-index:5}
 #notice:empty{display:none}
+#notice{pointer-events:none}
 meter,progress{width:100%;accent-color:var(--blue);height:13px;margin:10px 0}
 @media(max-width:940px){
 main{gap:13px;grid-template-columns:1fr 1.07fr}
@@ -143,6 +177,11 @@ h1{font-size:34px;margin:9px 0}
 footer{gap:9px 16px;font-size:12px;justify-content:center}
 dialog{padding:0 17px 20px}
 textarea,input{font-size:16px}
+.program .actions button{padding:12px 10px;font-size:14px}
+.program .actions .link{padding-inline:2px}
+.program .actions:has(#apply){display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.program:has(#apply) :is(textarea,summary,.samples,.row){scroll-margin-bottom:155px}
+.row,.columns{grid-template-columns:1fr 1fr 32px;gap:5px}
 }
 @media(max-width:385px){
 nav button{font-size:12px}
@@ -154,6 +193,9 @@ header .plain{font-size:12px}
 #source i{width:20px}
 #lab .pair button,#extra button{font-size:12px}
 footer{font-size:11px;gap:8px}
+#range .pair{font-size:13px}
+.program .actions{gap:5px}
+.program .actions button{font-size:13px;padding:12px 6px}
 }
 @media(prefers-reduced-motion:no-preference){
 .slide{animation:place .52s cubic-bezier(.15,.6,.25,1)}

@@ -26,7 +26,14 @@ const consolePython = (()=>{
         if(raw[c]===" "){c++;continue;}
         if(raw[c]==="#")break;
         const m=/^(?:([A-Za-z_][A-Za-z_\d]*)|(\d+)|('[^'\\]*'|"[^"\\]*")|(\/\/=|\*\*=|==|!=|<=|>=|\+=|-=|\*=|%=|&=|\|=|\^=|\/\/|\*\*|<<|>>|\[|\]|[-:,()=<>+*.%&|^~]))/.exec(raw.slice(c));
-        if(!m)reject("Unsupported symbol on line "+line+". See the language guide.");
+        if(!m){
+          const hint=raw[c]==="/"?"Use // for floor division. This interpreter has no fractions.":
+            raw[c]==="'"||raw[c]==='"'?"Check the closing quote. String escapes are unsupported.":
+            "Use integer arithmetic such as +, -, *, // or %.";
+          const error=new Error("Unsupported “"+raw[c]+"” on line "+line+". "+hint);
+          error.line=line;error.column=c+1;
+          throw error;
+        }
         const s=m[0],kind=m[1]?"name":m[2]?"number":m[3]?"string":"op";
         if(kind==="number"&&/[a-zA-Z_]/.test(raw[c+s.length]||""))reject("Separate numbers from words on line "+line+".");
         if(kind==="number"&&(s.length>12||/^0\d/.test(s)))reject("Use decimal integers up to 12 digits, with no leading zeros.");
@@ -50,6 +57,7 @@ const consolePython = (()=>{
   };
   const builtins=new Set("min max sum len int abs map print input bool str list range sorted all any".split(" "));
   function target(s){
+    if(s==="import"||s==="from")reject("Imports are unavailable. Use built-in functions such as int, abs or sum.");
     if(!isName(s)||builtins.has(s))reject("Choose a variable name that is not a keyword or built-in function.");
     return s;
   }
@@ -269,6 +277,7 @@ const consolePython = (()=>{
         const original=fn;
         if(eat(".")){
           const method=items[j++]?.s;
+          if(/^\d+$/.test(method))reject("Use integers instead of decimal fractions on line "+line+".");
           if(!["count","index","find","split","lower","upper","capitalize","strip","lstrip","rstrip"].includes(method))reject("Unsupported method on line "+line+".");
           must("(");const args=readArgs();
           fn=e=>member(original(e),method,args.map(f=>f(e)),e);

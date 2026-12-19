@@ -50,10 +50,17 @@ section{background:#fff;border:1px solid var(--line);border-radius:24px;overflow
 h1{font-size:clamp(32px,3.15vw,44px);font-weight:680;letter-spacing:-.052em;line-height:1.07;margin:14px 0 12px;overflow-wrap:anywhere;white-space:pre-wrap}
 p{line-height:1.5;color:#525c71;font-size:16px;overflow-wrap:anywhere}
 #prompt{font-size:17px;line-height:1.4}
+#range:not(:empty){margin-top:18px}
+#range .pair{font-size:14px;margin-top:12px;flex-wrap:wrap;gap:3px 9px}
+#range span{font-variant-numeric:tabular-nums}
+.track{height:8px;border-radius:6px;background:#fac3a9;overflow:hidden;margin-top:6px}
+.track span{display:block;height:100%;background:#168365}
+dialog .track{margin:12px 0}
 #tools{margin-top:23px;flex-wrap:wrap;gap:11px}
 #tools:empty,#extra:empty,#conclusion:empty{display:none}
 #extra{margin-top:17px;gap:12px 20px;flex-wrap:wrap}
 #extra button{font-size:13px}
+#extra button,#lab .pair button{min-height:32px}
 .primary,.answer,.soft{border-radius:13px;padding:14px 19px;font-size:16px;border:1px solid transparent;overflow-wrap:anywhere}
 .primary{background:var(--blue);color:#fff;box-shadow:0 2px 4px #1631b620}
 .primary:hover{background:#1930c8}
@@ -93,6 +100,7 @@ th:last-child,td:last-child{text-align:right;padding-right:4px}
 .bad{color:#b03e1c}
 .response{background:#f1f3ff;color:var(--blue)}
 .response td:first-child{padding-left:6px}
+.response small{display:block;font:600 12px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
 #conclusion{font-size:14px;line-height:1.4;color:var(--muted);margin:15px 0 13px;overflow-wrap:anywhere}
 #lab .pair button{font-size:13px}
 footer{font-size:13px;color:var(--muted);padding:23px 5px 32px;gap:23px;flex-wrap:wrap}
@@ -108,12 +116,38 @@ dialog .actions{margin-top:14px;flex-wrap:wrap;gap:9px}
 textarea,input{border-radius:9px;padding:9px;border:1px solid #c4c8d1;font:14px/1.45 var(--mono);width:100%;max-width:100%;min-width:0;resize:vertical;background:#fafbfd}
 label{display:block;font-size:14px;font-weight:600;margin-top:15px}
 label textarea{margin-top:7px;font-weight:400}
-.row{gap:8px;margin:6px auto}
-.row button{font-size:20px;min-width:32px}
+.program .pair span{font:12px var(--mono);color:var(--muted)}
+.script{margin:13px 0 4px;background:var(--ink);border-radius:13px;color:white}
+.script .pair{padding:10px 14px;border-bottom:1px solid #ffffff26}
+.script label,.examples h3{margin:0}
+.script .pair span{color:#c7d3f6}
+.script .pair .over{color:#ffbf94}
+#python{display:block;background:transparent;color:white;border-color:transparent;padding:12px 14px;tab-size:4}
+.program textarea,.program button,.program summary,.samples,.row{scroll-margin:75px 0 120px}
+.program [aria-invalid]{outline:3px solid #cf582d;outline-offset:1px}
+.program summary,.program .link{padding:8px 0;min-height:36px}
+.program details{margin-top:2px}
+.program p{margin-bottom:4px}
+.examples{margin:18px 0 11px}
+.row,.columns{display:grid;grid-template-columns:1fr 1fr 36px;gap:6px 8px;margin:6px auto}
+.columns{color:var(--muted);font-size:13px;font-weight:550}
+.row button{font-size:22px;min-height:40px;padding:0}
+.row output,#err{grid-column:1/-1;margin:1px 0 6px;padding:7px 10px;line-height:1.4;border-radius:8px;font-size:14px;background:#fff0e7;white-space:pre-wrap;overflow-wrap:anywhere}
+.row output.good{background:#e0f6e9}
+#err{margin:9px 0}
+#original{font-weight:600;color:var(--ink);font-size:14px;margin:0 0 9px}
+.row output:empty,#original:empty,#err:empty{display:none}
+.program .controls{background:white;border-top:1px solid var(--line);padding-top:12px;margin-top:9px}
+.program .actions{margin-top:0}
+@media(min-height:560px){
+dialog:has(.program){padding-bottom:0}
+.program .controls{position:sticky;bottom:0;padding-bottom:16px}
+}
 details{margin-top:10px}
 summary{cursor:pointer;font-weight:600;color:var(--blue);font-size:14px}
 #notice{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:92%;background:var(--ink);color:white;border-radius:14px;padding:13px 18px;font-size:15px;z-index:5}
 #notice:empty{display:none}
+#notice{pointer-events:none}
 meter,progress{width:100%;accent-color:var(--blue);height:13px;margin:10px 0}
 @media(max-width:940px){
 main{gap:13px;grid-template-columns:1fr 1.07fr}
@@ -152,6 +186,11 @@ h1{font-size:34px;margin:9px 0}
 footer{gap:9px 16px;font-size:12px;justify-content:center}
 dialog{padding:0 17px 20px}
 textarea,input{font-size:16px}
+.program .actions button{padding:12px 10px;font-size:14px}
+.program .actions .link{padding-inline:2px}
+.program .actions:has(#apply){display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.program:has(#apply) :is(textarea,summary,.samples,.row){scroll-margin-bottom:155px}
+.row,.columns{grid-template-columns:1fr 1fr 32px;gap:5px}
 }
 @media(max-width:385px){
 nav button{font-size:12px}
@@ -163,6 +202,9 @@ header .plain{font-size:12px}
 #source i{width:20px}
 #lab .pair button,#extra button{font-size:12px}
 footer{font-size:11px;gap:8px}
+#range .pair{font-size:13px}
+.program .actions{gap:5px}
+.program .actions button{font-size:13px;padding:12px 6px}
 }
 @media(prefers-reduced-motion:no-preference){
 .slide{animation:place .52s cubic-bezier(.15,.6,.25,1)}
@@ -193,8 +235,8 @@ footer{font-size:11px;gap:8px}
 <section id="interactive" aria-label="Teacher">
 <div id="art" aria-hidden="true"></div>
 <div id="lesson">
-<div id="status"></div><h1 id="headline" tabindex="-1"></h1>
-<p id="prompt"></p><div id="tools"></div><div id="extra"></div>
+<div id="status"></div><h1 id="headline" tabindex="-1" aria-describedby="status prompt range"></h1>
+<p id="prompt"></p><div id="range"></div><div id="tools"></div><div id="extra"></div>
 </div>
 </section>
 <section id="workspace" aria-label="Current program">
@@ -248,7 +290,14 @@ const consolePython = (()=>{
         if(raw[c]===" "){c++;continue;}
         if(raw[c]==="#")break;
         const m=/^(?:([A-Za-z_][A-Za-z_\d]*)|(\d+)|('[^'\\]*'|"[^"\\]*")|(\/\/=|\*\*=|==|!=|<=|>=|\+=|-=|\*=|%=|&=|\|=|\^=|\/\/|\*\*|<<|>>|\[|\]|[-:,()=<>+*.%&|^~]))/.exec(raw.slice(c));
-        if(!m)reject("Unsupported symbol on line "+line+". See the language guide.");
+        if(!m){
+          const hint=raw[c]==="/"?"Use // for floor division. This interpreter has no fractions.":
+            raw[c]==="'"||raw[c]==='"'?"Check the closing quote. String escapes are unsupported.":
+            "Use integer arithmetic such as +, -, *, // or %.";
+          const error=new Error("Unsupported “"+raw[c]+"” on line "+line+". "+hint);
+          error.line=line;error.column=c+1;
+          throw error;
+        }
         const s=m[0],kind=m[1]?"name":m[2]?"number":m[3]?"string":"op";
         if(kind==="number"&&/[a-zA-Z_]/.test(raw[c+s.length]||""))reject("Separate numbers from words on line "+line+".");
         if(kind==="number"&&(s.length>12||/^0\d/.test(s)))reject("Use decimal integers up to 12 digits, with no leading zeros.");
@@ -272,6 +321,7 @@ const consolePython = (()=>{
   };
   const builtins=new Set("min max sum len int abs map print input bool str list range sorted all any".split(" "));
   function target(s){
+    if(s==="import"||s==="from")reject("Imports are unavailable. Use built-in functions such as int, abs or sum.");
     if(!isName(s)||builtins.has(s))reject("Choose a variable name that is not a keyword or built-in function.");
     return s;
   }
@@ -491,6 +541,7 @@ const consolePython = (()=>{
         const original=fn;
         if(eat(".")){
           const method=items[j++]?.s;
+          if(/^\d+$/.test(method))reject("Use integers instead of decimal fractions on line "+line+".");
           if(!["count","index","find","split","lower","upper","capitalize","strip","lstrip","rstrip"].includes(method))reject("Unsupported method on line "+line+".");
           must("(");const args=readArgs();
           fn=e=>member(original(e),method,args.map(f=>f(e)),e);
@@ -1056,10 +1107,11 @@ function createMendEditor(net, py) {
     }
     return items;
   }
-  function observed(program, x) {
+  function observed(program, x, onError) {
     try {
       return clean(program.run(x).raw);
-    } catch {
+    } catch (error) {
+      if (onError) onError(error.message);
       return null;
     }
   }
@@ -1084,7 +1136,11 @@ function createMendEditor(net, py) {
     const seen = new Set(tests.map(([x]) => x.replace(/\n+$/, "")));
     if (seen.size !== tests.length) throw Error("Use a different input on each row.");
     const original = py.compile(src);
-    const checks = tests.map(([x, y]) => ({ x, y: clean(y), actual: observed(original, x) }));
+    const checks = tests.map(([x, y]) => {
+      const row = { x, y: clean(y) };
+      row.actual = observed(original, x, (message) => { row.error = message; });
+      return row;
+    });
     return { src, seq: tokens(src), original, checks, broken: checks.some((r) => r.y !== r.actual) };
   }
   function fix(src, tests) {
@@ -1242,7 +1298,11 @@ function createWorkshop(editor, py) {
     const after = [...sequence.slice(0, j - 1), ...replacement, ...sequence.slice(j + 2)];
     return { seq: after, code: editor.sourceFor(after), expression };
   }
-  function formula(record, tests, pool = []) {
+  function formula(record, tests, pool = [], onSkip) {
+    const skip = (reason) => {
+      if (onSkip) onSkip(reason);
+      return null;
+    };
     const seq = record.seq,
       j = seq.length - 4;
     if (
@@ -1256,16 +1316,17 @@ function createWorkshop(editor, py) {
       !name.test(seq[j + 1]) ||
       seq[j - 1] === seq[j + 1]
     )
-      return null;
+      return skip("End with a calculation on two different variables, like print(a // b). Use +, -, *, // or %.");
     const targets = tests.map((row) => Number(row[1]));
-    if (tests.some(([, y]) => !/^(-)?\d+$/.test(editor.clean(y))) || !targets.every(finite)) return null;
+    if (tests.some(([, y]) => !/^(-)?\d+$/.test(editor.clean(y))) || !targets.every(finite))
+      return skip("Give each example one integer output between −1,000,000,000 and 1,000,000,000.");
     let trace;
     try {
       trace = py.compile(
         editor.sourceFor([...seq.slice(0, j - 1), seq[j - 1], ",", seq[j + 1], ")", "@line"]),
       );
     } catch {
-      return null;
+      return skip("Check that both variables are available in the last print statement.");
     }
     const xs = tests.map((t) => t[0]),
       probes = suggest(pool, xs);
@@ -1277,7 +1338,8 @@ function createWorkshop(editor, py) {
       if (got && /^-?\d+ -?\d+$/.test(got) && seen != null && got.split(" ").map(Number).every(finite)) {
         values.push(got.split(" ").map(Number));
         allowed.push(x);
-      } else if (allowed.length < xs.length) return null;
+      } else if (allowed.length < xs.length)
+        return skip("Check example " + (allowed.length + 1) + ". The script must run and print one result from two small integers.");
     }
     const { trials, distinct, hits, truncated } = explore(values, targets);
     const solutions = [];
@@ -1324,7 +1386,10 @@ function createWorkshop(editor, py) {
   }
   function propose(src, tests, pool = []) {
     const record = editor.fix(src, tests);
-    const search = record.broken && !record.solutions.length ? formula(record, tests, pool) : null;
+    let skipped = null;
+    const search = record.broken && !record.solutions.length
+      ? formula(record, tests, pool, (reason) => { skipped = reason; })
+      : null;
     const options = search
       ? search.solutions
       : record.broken
@@ -1338,7 +1403,7 @@ function createWorkshop(editor, py) {
         );
     const extra = record.broken ? options : options.concat([{ compiled: record.original }]);
     const probe = selectProbe(extra, probes, record.original);
-    return { record, search, options, probe, probes };
+    return { record, search, skipped, options, probe, probes };
   }
   function apply(src, tests, lesson) {
     validate(lesson.tree);
@@ -1712,6 +1777,7 @@ function mendPicture(mode, fixed) {
     timer = setTimeout(() => text("notice", ""), 4000);
   }
   function open(title) {
+    text("notice", "");
     text("heading", title);
     const pane = $("inside");
     pane.replaceChildren();
@@ -1766,6 +1832,11 @@ function mendPicture(mode, fixed) {
     preview,
     reuse = false;
   let custom = examples.custom;
+  // Compare only completed runs of the two built-in photo formulas. A transferred
+  // calculation may come from a private rule, so keep its result on this screen only.
+  const photoRuns = new Map();
+  let vanRun = null;
+  const tested = () => patch && (mode === "photos" ? photoRuns.get(patch.code) : vanRun);
   const bytes = (raw) => new TextEncoder().encode(raw).length;
   const size = (rule) => fmt(bytes(memory.pack(rule))) + " bytes";
   const currentTests = () => (response ? [...spec.tests, response] : spec.tests);
@@ -1776,6 +1847,7 @@ function mendPicture(mode, fixed) {
   const reset = () => {
     lesson = null;
     custom = examples.custom;
+    photoRuns.clear();
     run("photos");
     say("Back to the first script. Memory cleared.");
   };
@@ -1788,6 +1860,7 @@ function mendPicture(mode, fixed) {
     mode = id;
     text("notice", "");
     spec = job;
+    vanRun = null;
     reuse = apply;
     info = result;
     patch = reuse ? info.patch : info.record.broken && !info.probe ? info.options[0] : null;
@@ -1850,16 +1923,17 @@ function mendPicture(mode, fixed) {
     $("cases").replaceChildren();
     let passed = 0;
     const checks = currentTests();
-    for (const [x, y] of checks) {
-      const a = editor.observed(info.record.original, x),
+    for (const [i, [x, y]] of checks.entries()) {
+      const original = info.record.checks[i];
+      const a = original ? original.actual : info.probe.actual,
         b = patch ? editor.observed(patch.compiled, x) : a;
       const correct = b === editor.clean(y);
       passed += +correct;
       const row = el($("cases"), "tr", "", x === response?.[0] ? "response" : "");
       const first = el(row, "td", x);
-      if (x === response?.[0]) first.title = "Your answer";
+      if (x === response?.[0]) el(first, "small", "Your answer");
       el(row, "td", editor.clean(y));
-      el(row, "td", show(a), a === editor.clean(y) ? "" : "bad");
+      el(row, "td", original?.error || show(a), a === editor.clean(y) ? "" : "bad");
       el(row, "td", (patch ? show(b) + "  " : "") + (correct ? "✓" : "×"), correct ? "good" : "bad");
     }
     text("summary", passed + " of " + checks.length + " pass");
@@ -1874,17 +1948,49 @@ function mendPicture(mode, fixed) {
     text("prompt", detail);
     text("conclusion", why);
   }
+  function resultBar(root, result) {
+    const track = el(root, "div", "", "track");
+    track.setAttribute("aria-hidden", "true");
+    el(track, "span").style.width = (100 * result.passed) / result.total + "%";
+  }
+  function counterexample(first) {
+    const units = (n, word) => show(n) + " " + word + (String(n) === "1" ? "" : "s");
+    if (mode === "photos")
+      return "For " + units(first.a, "photo") + " and " + units(first.b, "slot") +
+        ", this formula asks for " + units(first.got, "sheet") + ". We need " + first.want + ".";
+    return "With " + units(first.a, "rider") + ", " + units(first.b, "seat") + " and a fee of " + first.fee +
+      ", the rule gives " + show(first.got) + ". We expect " + first.want + ".";
+  }
+  function showRange(result) {
+    const range = $("range");
+    range.replaceChildren();
+    if (!result) return;
+    function line(row, prefix) {
+      const title = el(range, "div", "", "pair");
+      el(title, "strong", prefix + row.label);
+      el(title, "span", fmt(row.passed) + " of " + fmt(row.total) + " passed", row.first ? "bad" : "good");
+      resultBar(range, row);
+    }
+    line(result, "");
+    if (mode === "photos")
+      for (const other of photoRuns.values()) if (other !== result) line(other, "Other · ");
+  }
   function render() {
     const buttons = $("tools"),
       extra = $("extra");
     buttons.replaceChildren();
     extra.replaceChildren();
-    $("art").innerHTML = mendPicture(mode, !!patch || (!info.record.broken && reuse));
+    const result = tested();
+    const failed = result?.first;
+    const fixed = patch ? !["photos", "rides"].includes(mode) || !!result : !info.record.broken && reuse;
+    $("art").innerHTML = mendPicture(mode, fixed && !failed);
+    showRange(result);
     document.querySelectorAll("nav button").forEach((b) => {
       if ((b.dataset.job || "custom") === mode) b.setAttribute("aria-current", "step");
       else b.removeAttribute("aria-current");
     });
     text("size", lesson ? size(lesson) : "Memory");
+    $("vault").setAttribute("aria-label", lesson ? "Rule memory, " + size(lesson) : "Memory");
     $("vault").classList.toggle("ready", !!lesson);
     preview = null;
     if (patch?.origin === "search") {
@@ -1926,15 +2032,26 @@ function mendPicture(mode, fixed) {
     } else if (reuse) {
       const first = info.options[0];
       const missed = first?.checks.filter((v) => !v).length;
-      if (patch) {
+      if (ride && failed) {
+        message(
+          "Failed the wider test",
+          "The cost is off.",
+          counterexample(failed),
+          "The rule fits the three examples but fails on other inputs. Try teaching a different rule on Photo sheets.",
+          "warn",
+        );
+        act(buttons, "Teach on photos →", () => run("photos"), "primary", "teach");
+      } else if (patch) {
         message(
           "Rule applied",
           ride ? "Same rule. New job." : "The rule fits.",
           ride
             ? "The rule counts whole vans. This script then multiplies by the hire fee. The neural editor is off."
             : "A saved calculation fits these examples with the neural editor off.",
-          "Mend matched the operator, replaced its two variable names and ran every example. Check other inputs before using it.",
-          "ok",
+          result
+            ? "We checked 0–256 riders, 1–24 seats and fees of 1–12. Other inputs are untested."
+            : "Mend matched the operator, replaced its two variable names and ran every example. Check other inputs before using it.",
+          ride && !result ? "" : "ok",
         );
         if (ride) act(buttons, "Try it on tickets →", () => run("budget"), "primary", "next");
       } else if (!info.record.broken) {
@@ -1959,9 +2076,10 @@ function mendPicture(mode, fixed) {
           "The original is unchanged. Try the neural editor or teach a new example.",
           "warn",
         );
+        if (ride) act(buttons, "Teach on photos →", () => run("photos"), "primary", "teach");
       }
       act(buttons, "Without the rule", retry, "soft", "without");
-      if (ride && patch) act(extra, "Test 74,016 inputs", grid, "link", "grid");
+      if (ride && patch) act(extra, result ? "View test results" : "Test 74,016 inputs", grid, "link", "grid");
       act(extra, "View memory", vault, "link", "see");
     } else if (patch) {
       const same = preview && lesson && memory.pack(preview) === memory.pack(lesson);
@@ -1969,11 +2087,51 @@ function mendPicture(mode, fixed) {
       const count = response
         ? info.options.filter((p, i) => question.outs[i] === response[1]).length
         : info.options.length;
+      if (photos && preview) {
+        const keep = "Keep rule · " + size(preview);
+        if (failed) {
+          message(
+            "Failed the wider test",
+            "The formula breaks.",
+            counterexample(failed),
+            "All four examples fit, including your answer. Only the wider test revealed the mistake. Those extra answers never feed the search.",
+            "warn",
+          );
+          act(buttons, "Change answer", retry, "primary", "revise");
+          if (!same) act(extra, "Keep anyway · " + size(preview), () => storeRule(preview), "link", "keep");
+          else act(extra, "View saved rule", vault, "link", "see");
+        } else if (same) {
+          message(
+            "Saved in this tab",
+            size(lesson) + " of memory.",
+            "Can the same fix work in a different program? Try it with the neural editor switched off.",
+            "The rule carries the formula and four numeric examples. The model weights stay fixed.",
+            "ok",
+          );
+          act(buttons, "Try it on van hire →", () => run("rides"), "primary", "next");
+          act(buttons, "Save file ↓", saveRule, "soft", "save");
+        } else {
+          message(
+            result ? "Passed the wider test" : "Formula found",
+            result ? "It fits this range." : "Four examples fit.",
+            result
+              ? "Even a partly filled sheet counts. Keep the formula and try it with different variable names."
+              : "Your answer picked one formula. Will it still work if we change the number of photos or slots?",
+            result
+              ? "We tested 0–2,000 photos with 1–50 slots. Other ranges are untested. The extra answers never feed the search."
+              : "The neural edits missed. Arithmetic search supplied the formula. Test it before keeping the rule.",
+            result ? "ok" : "",
+          );
+          if (!result) act(buttons, "Test 100,050 inputs", grid, "primary", "grid");
+          act(buttons, keep, () => storeRule(preview), result ? "primary" : "soft", "keep");
+        }
+        if (!failed) act(extra, "Change answer", retry, "link", "revise");
+        if (result || same) act(extra, result ? "View test results" : "Test 100,050 inputs", grid, "link", "grid");
+        return;
+      }
       const detail = neural
         ? "The editor ranked small changes. This one passes all the examples."
-        : photos
-          ? "Your answer chose a formula. Turn it into a rule that works with different variable names."
-          : "The search found a calculation that fits your examples.";
+        : "The search found a calculation that fits your examples.";
       const credit = neural
         ? "This change came from the neural editor. No arithmetic search or stored rule was used."
         : "The neural edits missed. Arithmetic search supplied this suggestion.";
@@ -1983,9 +2141,7 @@ function mendPicture(mode, fixed) {
           ? size(lesson) + " of memory."
           : neural
             ? "One small change."
-            : photos
-              ? "One formula left."
-              : "A possible repair.",
+            : "A possible repair.",
         same
           ? "Can the same fix work in a different program? Try it with the neural editor switched off."
           : detail,
@@ -2003,7 +2159,6 @@ function mendPicture(mode, fixed) {
       if (neural && mode === "height")
         act(buttons, "Try your code", () => edit(false, custom), "soft", "own");
       if (response) act(extra, "Change answer", retry, "link", "revise");
-      if (photos) act(extra, "Test 100,050 inputs", grid, "link", "grid");
     } else if (!info.record.broken) {
       message(
         "Kept the original",
@@ -2012,17 +2167,28 @@ function mendPicture(mode, fixed) {
         "Passing the examples can still miss a bug. Add more cases to test the boundaries.",
         "ok",
       );
-      act(buttons, "Add an example", () => edit(), "primary", "more");
+      const room = currentTests().length < 12;
+      act(buttons, room ? "Add an example" : "Edit examples", () => edit(room), "primary", "more");
     } else {
+      const stopped = info.record.checks.findIndex((check) => check.error);
+      const explain = mode === "custom" && info.skipped;
       message(
         "No fit",
         ride ? "A van too few." : "No repair found.",
-        spec.task,
-        "None of the attempted changes pass every example. The original is unchanged.",
+        stopped >= 0
+          ? "Example " + (stopped + 1) + " stopped. " + info.record.checks[stopped].error
+          : explain
+            ? "Arithmetic search skipped. " + info.skipped
+            : mode === "custom" && info.search
+              ? "The search tried " + fmt(info.search.trials) + " formulas. None passed every example."
+              : spec.task,
+        explain && stopped >= 0
+          ? "Arithmetic search skipped. " + info.skipped
+          : "None of the attempted changes pass every example. The original is unchanged.",
         "warn",
       );
       if (ride && !lesson) act(buttons, "Teach on photos →", () => run("photos"), "primary", "teach");
-      else act(buttons, "Edit & test", () => edit(), "soft", "try");
+      else act(buttons, "Edit & test", () => edit(), "primary", "try");
       if (!lesson) act(extra, "Load a rule", vault, "link", "load");
     }
     if (lesson && !reuse && !photos && mode !== "height")
@@ -2057,7 +2223,9 @@ function mendPicture(mode, fixed) {
       if (reuse) run(mode, true);
       else render();
       focus();
-      say("Rule kept in this tab.");
+      if (!preview || memory.pack(preview) !== memory.pack(lesson) || tested()?.first)
+        say("Rule kept in this tab.");
+      else text("notice", "");
     };
     if (!lesson || memory.pack(verified) === memory.pack(lesson)) return store();
     const root = open("Replace your current rule?");
@@ -2179,6 +2347,10 @@ function mendPicture(mode, fixed) {
       return;
     }
     const search = info.search;
+    if (info.skipped) {
+      el(root, "h3", "Arithmetic search skipped");
+      el(root, "p", info.skipped);
+    }
     if (info.probe) {
       const t = info.probe;
       el(root, "h3", "The question");
@@ -2248,13 +2420,50 @@ function mendPicture(mode, fixed) {
     bar.max = total;
     bar.value = 0;
     bar.setAttribute("aria-label", "Inputs checked");
-    const report = el(root, "h3", "Checking…");
+    const report = el(root, "h3", "Checking " + fmt(total) + " inputs…");
     report.id = "checked";
     report.setAttribute("aria-live", "polite");
     const note = el(root, "p", "These extra answers are used only here. They never feed the search.");
-    let seen = 0,
-      passed = 0,
-      first = "";
+    const result = {
+      total,
+      passed: 0,
+      first: null,
+      label: photo ? response[1] + (response[1] === "1" ? " sheet" : " sheets") : "Van hire",
+    };
+    function finish(row) {
+      bar.remove();
+      report.textContent = fmt(row.passed) + " of " + fmt(total) + " passed.";
+      report.dataset.done = "true";
+      report.className = row.first ? "bad" : "good";
+      const graph = el(root, "div");
+      note.before(graph);
+      resultBar(graph, row);
+      const first = row.first;
+      if (first) el(graph, "p", counterexample(first));
+      else if (photo && patch.expression === "-(images // -slots)")
+        el(graph, "p", "With 7 photos and 4 slots, 7 // -4 rounds down to -2. Negating that gives 2 sheets.");
+      note.textContent = first
+        ? "Input " + first.x + " gives " + show(first.got) + ". Expected " + first.want + ". " +
+          fmt(total - row.passed) + " inputs failed, even though the shown examples all passed."
+        : "Every input in this range passed, including " + currentTests().length +
+          " shown examples. Other ranges are untested.";
+      const actions = el(root, "div", "", "actions");
+      if (response)
+        act(
+          actions,
+          "Change answer",
+          () => {
+            close();
+            run(mode, false);
+          },
+          first ? "primary" : "soft",
+          "change",
+        );
+      act(actions, "Back to script", close, first && response ? "soft" : "primary");
+    }
+    const previous = tested();
+    if (previous) return finish(previous);
+    let seen = 0;
     function batch() {
       if (!modal.open || !root.contains(bar)) return;
       const t = performance.now();
@@ -2266,119 +2475,214 @@ function mendPicture(mode, fixed) {
         const x = photo ? a + " " + b : a + " " + b + " " + fee;
         const want = String(Math.ceil(a / b) * fee);
         const got = editor.observed(program, x);
-        if (got === want) passed++;
-        else if (!first) first = "Input " + x + " gives " + show(got) + ". Expected " + want + ".";
+        if (got === want) result.passed++;
+        else if (!result.first) result.first = { x, a, b, fee, got, want };
         seen++;
       } while (seen < total && (seen % 256 !== 0 || performance.now() - t < 12));
       bar.value = seen;
-      report.textContent = fmt(passed) + " of " + fmt(seen) + " passed" + (seen === total ? "." : "…");
       if (seen !== total) {
         requestAnimationFrame(batch);
         return;
       }
-      report.dataset.done = "true";
-      report.className = first ? "bad" : "good";
-      note.textContent =
-        first ||
-        "Every input in this range passed, including " +
-          currentTests().length +
-          " shown examples. One program, many inputs. Other ranges are untested.";
-      const bar2 = el(root, "div", "", "actions");
-      if (response)
-        act(
-          bar2,
-          "Change answer",
-          () => {
-            close();
-            run(mode, false);
-          },
-          "soft",
-          "change",
-        );
-      act(bar2, "Back to script", close, "primary");
+      if (photo) photoRuns.set(patch.code, result);
+      else vanRun = result;
+      finish(result);
+      render();
+      // Rendering replaces the button that opened the dialog.
+      modal.addEventListener("close", () => {
+        if (document.activeElement === document.body) focus();
+      }, { once: true });
     }
     requestAnimationFrame(batch);
   }
   function edit(include = false, base = spec) {
     const root = open("Try a short program");
+    const form = el(root, "div", "", "program");
+    el(form, "p", "Check your examples, then look for a repair. Everything runs offline.");
+    const guide = el(form, "details");
+    guide.id = "guide";
+    el(guide, "summary", "Python guide and limits");
+    el(guide, "p", "Use input() and print(), integers, short strings, flat lists, comparisons, if, for and while. Leave out imports, files and function definitions.");
+    el(guide, "pre", "a, b = map(int, input().split())\nprint(a // b)");
     el(
-      root,
+      guide,
       "p",
-      "Use simple integer Python with input and print. No imports or files. Up to 1,024 ASCII characters. Examples can use multiple lines.",
+      "With input 7 4, this prints 1. The // operator rounds down. Fractional division (/) is unavailable.",
     );
-    const entry = el(root, "label", "Your script");
+    el(
+      guide,
+      "p",
+      "If the neural edits miss, arithmetic search can try formulas. End with print(a // b) or use +, -, * or % between two different variables. Give one integer output per example.",
+    );
+    el(guide, "p", "Use spaces for indentation. Keep the script to 1,024 ASCII characters and 256 tokens. Each example allows 360 input characters and 512 output characters. Case matters.");
+    const entry = el(form, "div", "", "script");
+    const title = el(entry, "div", "", "pair");
+    el(title, "label", "Your script").htmlFor = "python";
+    const count = el(title, "span");
     const src = el(entry, "textarea");
     src.id = "python";
     src.spellcheck = false;
     src.autocapitalize = "off";
-    src.rows = 6;
+    src.rows = Math.min(8, Math.max(3, base.src.split("\n").length));
     src.value = base.src;
-    const reveal = el(root, "details");
-    el(reveal, "summary", "Start from the suggested edit");
+    const error = el(form, "p", "", "bad");
+    error.id = "err";
+    error.setAttribute("role", "alert");
     if (base === spec && patch)
       act(
-        reveal,
+        form,
         "Use suggestion",
         () => {
           src.value = patch.code;
+          clearFeedback();
           src.focus();
         },
-        "soft",
+        "link",
       );
-    else reveal.hidden = true;
-    el(root, "h3", "Examples");
-    el(root, "p", "Enter input on the left and the expected output on the right. Case matters.");
-    const list = el(root, "div");
+    const heading = el(form, "div", "", "pair examples");
+    el(heading, "h3", "Examples");
+    const limit = el(heading, "span");
+    const columns = el(form, "div", "", "columns");
+    el(columns, "span", "Input");
+    el(columns, "span", "Expected output");
+    const list = el(form, "div", "", "samples");
+    const more = act(form, "+ Add example", () => {
+      const row = add();
+      clearFeedback();
+      row.querySelector("textarea").focus();
+    }, "link", "add");
+    function clearFeedback() {
+      error.textContent = original.textContent = "";
+      if (!error.isConnected) entry.after(error);
+      const invalid = form.querySelector("[aria-invalid]");
+      if (invalid) {
+        invalid.removeAttribute("aria-invalid");
+        invalid.removeAttribute("aria-describedby");
+      }
+      count.textContent = fmt(src.value.length) + " / 1,024";
+      count.classList.toggle("over", src.value.length > 1024);
+      limit.textContent = list.children.length + " / 12";
+      more.disabled = list.children.length >= 12;
+      Array.from(list.children).forEach((row, i) => {
+        row.querySelector("output").textContent = "";
+        row.querySelectorAll("textarea").forEach((a) =>
+          a.setAttribute("aria-label", a.placeholder + " for example " + (i + 1)),
+        );
+        row.querySelector("button").setAttribute("aria-label", "Remove example " + (i + 1));
+      });
+    }
+    form.addEventListener("input", clearFeedback);
     const add = (x = "", y = "") => {
-      if (list.children.length >= 12) return;
       const row = el(list, "div", "", "row");
       ["Input", "Expected output"].forEach((hint, i) => {
         const a = el(row, "textarea");
-        a.setAttribute("aria-label", hint);
         a.placeholder = hint;
         a.value = i ? y : x;
         a.rows = Math.min(3, a.value.split("\n").length);
         a.spellcheck = false;
         a.autocapitalize = "off";
       });
-      act(row, "×", () => row.remove(), "plain").setAttribute("aria-label", "Remove example");
+      act(row, "×", () => {
+        const next = row.nextElementSibling || row.previousElementSibling;
+        row.remove();
+        clearFeedback();
+        (next?.querySelector("textarea") || more).focus();
+      }, "plain");
+      el(row, "output").setAttribute("aria-live", "off");
+      return row;
     };
     (base === spec ? currentTests() : base.tests).forEach(([x, y]) => add(x, y));
-    if (include && info.probe) add(info.probe.x);
-    act(root, "+ Add example", () => add(), "link", "add");
-    const label = el(root, "label", "Optional inputs to ask about");
-    const pool = el(label, "textarea");
+    const unanswered = include && !response && info.probe;
+    const extra = include && (unanswered || list.children.length < 12) && add(unanswered?.x);
+    const options = el(form, "details");
+    el(options, "summary", "Optional inputs to ask about");
+    const pool = el(options, "textarea");
+    pool.setAttribute("aria-label", "Optional inputs to ask about");
     pool.placeholder = "One per line, up to 32. Leave blank to generate.";
     pool.rows = 2;
     pool.value = (base.pool || []).join("\n");
-    const error = el(root, "p", "", "bad");
-    error.id = "err";
-    error.setAttribute("role", "alert");
-    const bar = el(root, "div", "", "actions");
-    const go = (savedOnly) => {
-      const tests = Array.from(list.children, (row) =>
-        Array.from(row.querySelectorAll("textarea"), (a) => a.value),
-      );
+    options.open = !!pool.value;
+    const controls = el(form, "div", "", "controls");
+    const original = el(controls, "p");
+    original.id = "original";
+    original.setAttribute("role", "status");
+    const bar = el(controls, "div", "", "actions");
+    clearFeedback();
+    const issue = (field, message) => {
+      const row = field.closest(".row");
+      if (row) row.append(error);
+      else (field === src ? entry : field).after(error);
+      error.textContent = message;
+      field.setAttribute("aria-invalid", "true");
+      field.setAttribute("aria-describedby", "err");
+      field.focus({ preventScroll: true });
+      field.scrollIntoView({ block: "center" });
+    };
+    const go = (action) => {
+      clearFeedback();
+      const tests = [];
+      const seen = new Map();
+      if (!list.children.length) return issue(more, "Add at least one example.");
+      if (list.children.length > 12)
+        return issue(list.lastElementChild.querySelector("textarea"), "Remove one example to run with up to 12.");
+      for (const row of list.children) {
+        const [input, expected] = row.querySelectorAll("textarea");
+        const prefix = "Example " + (tests.length + 1);
+        const key = input.value.replace(/\n+$/, "");
+        if (!key.trim() || input.value.length > 360 || /[^\n\x20-\x7e]/.test(input.value))
+          return issue(input, prefix + " needs 1–360 ASCII input characters.");
+        if (seen.has(key)) return issue(input, prefix + " repeats the input from example " + seen.get(key) + ".");
+        if (!editor.clean(expected.value) || expected.value.length > 512 || /[^\n\x20-\x7e]/.test(expected.value))
+          return issue(expected, prefix + " needs 1–512 ASCII characters of expected output.");
+        seen.set(key, tests.length + 1);
+        tests.push([input.value, expected.value]);
+      }
       const probes = pool.value
         .split("\n")
         .map((s) => s.trim())
         .filter(Boolean);
       const prev = custom;
       try {
-        if (probes.length > 32 || probes.some((x) => x.length > 360))
-          throw Error("Use at most 32 short input lines.");
+        if (action === "check") {
+          const { checks } = editor.inspect(src.value, tests);
+          let passed = 0;
+          checks.forEach(({ actual, y, error }, i) => {
+            const output = list.children[i].querySelector("output");
+            const ok = actual === y;
+            passed += +ok;
+            output.className = ok ? "good" : "bad";
+            output.textContent = error ? "Stopped · " + error : (ok ? "Pass" : "Mismatch") + " · Printed " + show(actual);
+          });
+          original.textContent = "Original script · " + passed + " of " + checks.length + " pass";
+          // Keep short results together. On a longer list, reveal the first mismatch.
+          const problem = list.querySelector("output.bad")?.parentElement;
+          const visible = modal.clientHeight - controls.offsetHeight - 85;
+          const target = problem && list.offsetHeight > visible ? problem : list;
+          target.scrollIntoView({ block: "nearest" });
+          return;
+        }
+        if (probes.length > 32 || probes.some((x) => x.length > 360 || /[^\x20-\x7e]/.test(x))) {
+          options.open = true;
+          return issue(pool, "Use at most 32 lines of up to 360 ASCII characters each.");
+        }
         custom = { ...examples.custom, src: src.value, tests, pool: probes };
-        run("custom", savedOnly);
+        run("custom", action === "rule");
         close();
         focus();
       } catch (e) {
         custom = prev;
-        error.textContent = e.message;
+        issue(src, e.message);
+        if (e.line && e.column) {
+          const start = src.value.split("\n", e.line - 1).join("\n").length + (e.line > 1 ? 1 : 0) + e.column - 1;
+          src.setSelectionRange(start, start + 1);
+        }
       }
     };
-    act(bar, "Run editor", () => go(false), "primary", "go");
-    if (lesson) act(bar, "Use rule only", () => go(true), "soft", "apply");
+    act(bar, "Run editor", () => go("run"), "primary", "go");
+    act(bar, "Check original", () => go("check"), "soft", "check");
+    if (lesson) act(bar, "Use rule only", () => go("rule"), "soft", "apply");
     act(bar, "Cancel", close);
+    if (extra) extra.querySelectorAll("textarea")[unanswered ? 1 : 0].focus();
   }
   function about() {
     const root = open("How Mend works");

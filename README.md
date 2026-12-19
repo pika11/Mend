@@ -1,6 +1,6 @@
 # Mend
 
-**A tiny Python editor you can teach.** It ranks repairs to short, failing programs in a single 206 KB Python file. All 123,027 parameters fit inside. No packages, API keys or network calls.
+**A tiny Python editor you can teach.** Try the browser demo to test repairs and save a rule, or teach an edit in VS Code. The standalone `mend.py` ranks suggestions for short, failing programs. Its 123,027 parameters fit inside one 206 KB file. No packages, API keys or network calls.
 
 [Download the interactive demo](https://github.com/pika11/Mend/releases/download/v0.1.0/mend.html) · [Get mend.py](https://github.com/pika11/Mend/releases/download/v0.1.0/mend.py) · [Install in VS Code](extension/README.md) · [Read the experiment](research/README.md)
 
@@ -8,7 +8,7 @@
 
 ## Teach it in a minute
 
-Download [mend.html](https://github.com/pika11/Mend/releases/download/v0.1.0/mend.html) and open it in a desktop browser. Everything runs in the tab.
+Open `demo/mend/index.html` from this checkout, or download the [release demo](https://github.com/pika11/Mend/releases/download/v0.1.0/mend.html). Everything runs in the tab.
 
 1. Seven photos need two four-slot sheets. The broken code rounds down. None of the neural editor’s eight suggestions fixes it. A small arithmetic search finds two formulas that fit every example.
 2. Answer **0 sheets** on purpose. The formula passes all four examples. Now test it on 100,050 inputs. Only 18,991 pass.
@@ -19,7 +19,7 @@ The model ranks edits. The search asks a question when formulas disagree. Memory
 
 ## Run the model by itself
 
-Download [mend.py](https://github.com/pika11/Mend/releases/download/v0.1.0/mend.py) or clone this repository. With Python 3.9 or later, try the built-in example.
+The CLI and Python API use fixed weights. They do not test the code or remember lessons. Download [mend.py](https://github.com/pika11/Mend/releases/download/v0.1.0/mend.py) or clone this repository. With Python 3.9 or later, try the built-in example.
 
 ```sh
 python3 -I -S mend.py --demo
@@ -32,10 +32,10 @@ The first suggestion admits someone exactly as tall as the minimum.
 +if height < minimum:
 ```
 
-Get four suggestions for a file, or read from standard input and request JSON.
+The CLI shows one suggestion by default. Ask for up to eight, or read from standard input and request JSON.
 
 ```sh
-python3 -I -S mend.py -n 4 broken.py
+python3 -I -S mend.py -n 8 broken.py
 python3 -I -S mend.py --json - < broken.py
 ```
 
